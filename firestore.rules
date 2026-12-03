@@ -24,6 +24,12 @@ service cloud.firestore {
       return fid in ['ABWRTHKA3G', 'CMSSJYQT69'];
     }
 
+    // Registration poller: one read-only anonymous uid (no email). It may list
+    // and read accounts only; it can write nothing, anywhere.
+    function isPoller() {
+      return signedIn() && request.auth.uid == 'tphkpnlAxKSXFRufjErBJHcDJxH2';
+    }
+
     // The admin is one verified Google account, nobody else.
     function isAdmin() {
       return signedIn()
@@ -176,8 +182,8 @@ service cloud.firestore {
     // name/phone. Only the admin can change status or paid date. Nobody can list it
     // except the admin. No baby data lives here.
     match /accounts/{fid} {
-      allow get: if isMember(fid) || isAdmin();
-      allow list: if isAdmin();
+      allow get: if isMember(fid) || isAdmin() || isPoller();
+      allow list: if isAdmin() || isPoller();
 
       allow create: if isMember(fid)
         && request.resource.data.keys().hasOnly(['name', 'phone', 'consentAt', 'privacyV', 'trialStart', 'status'])

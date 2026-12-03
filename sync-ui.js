@@ -52,6 +52,7 @@ h+='<button class="btn-submit" id="bbCreate">'+esc(t.createBtn)+'</button>';
 h+='<div class="bb-or">'+esc(t.orJoin)+'</div>';
 h+='<input id="bbCode" class="bb-inp bb-code" dir="ltr" placeholder="'+esc(t.joinPh)+'"><button class="btn-submit bb-sec" id="bbJoin">'+esc(t.joinBtn)+'</button>';
 }else{
+if(S.fam==='ABWRTHKA3G'||S.fam==='CMSSJYQT69')h+='<a class="btn-submit bb-sec" id="bbAdmin" href="admin.html" style="display:block;text-align:center;text-decoration:none;margin-bottom:14px">ניהול</a>';
 h+='<p class="bb-fam-sub">'+esc(t.shareLead)+'</p>';
 h+='<div class="bb-codebox" dir="ltr">'+esc(BBSync.prettyCode(S.fam))+'</div>';
 h+='<button class="btn-submit" id="bbShare">'+esc(t.shareBtn)+'</button>';
@@ -59,7 +60,7 @@ h+='<div class="bb-row2"><button class="btn-submit bb-sec" id="bbWa">'+esc(t.waB
 h+='<label class="bb-lbl">'+esc(t.yourName)+'</label><input id="bbName" class="bb-inp" maxlength="34" value="'+esc(S.name)+'">';
 h+=roleSelectHtml();
 h+='<div class="bb-lbl">'+esc(t.membersNow)+'</div><div class="bb-members">'+memberList().map(function(m){return '<span class="bb-chip">'+esc(fmtMember(m))+'</span>'}).join('')+'</div>';
-if(S.fam==='ABWRTHKA3G'||S.fam==='CMSSJYQT69')h+='<a class="btn-submit bb-sec" id="bbAdmin" href="admin.html" style="display:block;text-align:center;text-decoration:none;margin-top:14px">ניהול</a>';
+
 h+='<button class="bb-leave" id="bbLeave">'+esc(t.leaveBtn)+'</button>';
 }
 b.innerHTML=h;
