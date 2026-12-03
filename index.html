@@ -708,15 +708,15 @@ textarea.bb-inp{min-height:64px;resize:vertical;font-family:inherit}
 <div class="card bt-card">
             <div class="bt-header">
                 <div class="bt-title">
-                    <span>📡</span>
-                    <span id="bt-card-title">כפתורי רכב/גן ותזכורת</span>
+                    <span>🚗</span>
+                    <span id="bt-card-title">רכב וגן</span>
                 </div>
             </div>
-            <p style="font-size:12px; color:var(--text-muted);" id="bt-desc">עדכון ידני לכל המשפחה בלחיצה, ותזכורת אופציונלית דרך קיצורי דרך באייפון. זו תזכורת בלבד ואין זיהוי אוטומטי.</p>
+            <p style="font-size:12px; color:var(--text-muted);" id="bt-desc">לחיצה אחת מעדכנת את כל המשפחה.</p>
             <div class="bt-options">
                 <button class="bt-btn" onclick="triggerEvent('car_exit')" id="btn-car">🚗 יצא מהרכב</button>
                 <button class="bt-btn" onclick="triggerEvent('daycare_in')" id="btn-day">🏫 הגיע לגן</button>
-                <button class="bt-btn" onclick="bbCarGuide()" id="btn-carsetup" style="grid-column:1/-1">⏰ הגדרת תזכורת רכב</button>
+                <button class="bt-btn" onclick="bbCarGuide()" id="btn-carsetup" style="grid-column:1/-1;border:0;background:none;box-shadow:none;font-size:13px;font-weight:600;color:#8A4B35;text-decoration:underline;padding:6px 4px">💡 תזכורת כשיוצאים מהרכב</button>
             </div>
         </div>
 
@@ -897,7 +897,7 @@ textarea.bb-inp{min-height:64px;resize:vertical;font-family:inherit}
             gT1: "איך להציג ולהשתמש במיזם?",
             gB1: "<p><strong>1. התקנה באפליקציה (PWA):</strong> לחצי על כפתור השיתוף בדפדפן הנייד ובחרי 'הוסף למסך הבית'.</p><p style='margin-top:8px;'><strong>2. תזכורות 3 שעות & טעימות:</strong> התראות מוקדמות להאכלה ויומן טעימות ראשונות.</p><p style='margin-top:8px;'><strong>3. דוחות PDF וריבוי שפות:</strong> הפקת דוח מעקב יומי ויצוא ל-PDF בלחיצה, תמיכה בעברית, אנגלית, ספרדית, ערבית, רוסית וצרפתית.</p>",
             btnSave: "שמור פעילות", pdfBtnText: "הפק דוח מעקב יומי (PDF)",
-            btCardTitle: "כפתורי רכב/גן ותזכורת", btDesc: "עדכון ידני לכל המשפחה בלחיצה, ותזכורת אופציונלית דרך קיצורי דרך באייפון. זו תזכורת בלבד ואין זיהוי אוטומטי.",
+            btCardTitle: "רכב וגן", btDesc: "לחיצה אחת מעדכנת את כל המשפחה.",
             btnCar: "🚗 יצא מהרכב", btnDay: "🏫 הגיע לגן",
         },
         en: {
@@ -910,7 +910,7 @@ textarea.bb-inp{min-height:64px;resize:vertical;font-family:inherit}
             gT1: "How to demo and use?",
             gB1: "<p><strong>1. Add to Home Screen:</strong> Tap share on mobile browser and select 'Add to Home Screen'.</p>",
             btnSave: "Save Activity", pdfBtnText: "Export Daily Report (PDF)",
-            btCardTitle: "Car/Daycare updates & reminder", btDesc: "One-tap manual update for the whole family, plus an optional iPhone Shortcuts reminder. A reminder only, with no automatic detection.",
+            btCardTitle: "Car & daycare", btDesc: "One tap updates the whole family.",
             btnCar: "🚗 Left Car", btnDay: "🏫 Arrived Daycare",
         },
         es: {
@@ -923,7 +923,7 @@ textarea.bb-inp{min-height:64px;resize:vertical;font-family:inherit}
             gT1: "¿Cómo usar la aplicación?",
             gB1: "<p><strong>1. Agregar a pantalla inicio.</strong></p>",
             btnSave: "Guardar", pdfBtnText: "Exportar Informe (PDF)",
-            btCardTitle: "Avisos de coche/guardería y recordatorio", btDesc: "Aviso manual con un toque para toda la familia, y un recordatorio opcional con Atajos del iPhone. Solo un recordatorio, sin detección automática.",
+            btCardTitle: "Coche y guardería", btDesc: "Un toque avisa a toda la familia.",
             btnCar: "🚗 Salió del auto", btnDay: "🏫 Llegó a la guardería",
         },
         ar: {
@@ -936,7 +936,7 @@ textarea.bb-inp{min-height:64px;resize:vertical;font-family:inherit}
             gT1: "كيفية الاستخدام؟",
             gB1: "<p><strong>1. إضافة إلى الشاشة الرئيسية.</strong></p>",
             btnSave: "حفظ", pdfBtnText: "تصدير تقرير يومي (PDF)",
-            btCardTitle: "تحديثات السيارة/الحضانة وتذكير", btDesc: "تحديث يدوي بضغطة لكل العائلة، وتذكير اختياري عبر الاختصارات في الآيفون. تذكير فقط بدون كشف تلقائي.",
+            btCardTitle: "السيارة والحضانة", btDesc: "ضغطة واحدة تُحدّث كل العائلة.",
             btnCar: "🚗 غادر السيارة", btnDay: "🏫 وصل الحضانة",
         },
         ru: {
@@ -949,7 +949,7 @@ textarea.bb-inp{min-height:64px;resize:vertical;font-family:inherit}
             gT1: "Как пользоваться?",
             gB1: "<p><strong>1. Добавить на экран «Домой».</strong></p>",
             btnSave: "Сохранить", pdfBtnText: "Экспорт отчета (PDF)",
-            btCardTitle: "Машина/садик и напоминание", btDesc: "Ручное обновление для всей семьи одним нажатием и необязательное напоминание через «Команды» на iPhone. Только напоминание, без автоопределения.",
+            btCardTitle: "Машина и садик", btDesc: "Одно нажатие обновляет всю семью.",
             btnCar: "🚗 Вышел из машины", btnDay: "🏫 Прибыл в садик",
         },
         fr: {
@@ -962,7 +962,7 @@ textarea.bb-inp{min-height:64px;resize:vertical;font-family:inherit}
             gT1: "Comment l'utiliser ?",
             gB1: "<p><strong>1. Ajouter à l'écran d'accueil.</strong></p>",
             btnSave: "Enregistrer", pdfBtnText: "Exporter le rapport (PDF)",
-            btCardTitle: "Voiture/crèche et rappel", btDesc: "Alerte manuelle en un geste pour toute la famille, et rappel facultatif via Raccourcis sur iPhone. Un rappel seulement, sans détection automatique.",
+            btCardTitle: "Voiture et crèche", btDesc: "Un geste prévient toute la famille.",
             btnCar: "🚗 Sortie voiture", btnDay: "🏫 Arrivé à la crèche",
         }
     };
@@ -1066,27 +1066,27 @@ en:{feedEmpty:'No activity yet. Your first log will show up here.',modalTitle:'L
  premium:'Premium is not active yet. We will let you know when the free trial opens.',pdf:'PDF report export is coming soon.',
  gB1:"<p><strong>1. Add to Home Screen (PWA):</strong> Tap the share button in your mobile browser and choose 'Add to Home Screen'.</p><p style='margin-top:8px;'><strong>2. 3-hour reminders & tastings:</strong> Early feeding alerts and a log of first tastings.</p><p style='margin-top:8px;'><strong>3. PDF reports & languages:</strong> Daily report export, in Hebrew, English, Spanish, Arabic, Russian and French.</p>",
  bioBody:"<p>BébéSync is a shared baby log. Parents, grandparents and caregivers record feeds, sleep, diapers and milestones in one place, and everyone sees updates in real time.</p>",
- pbDesc:'₪19.90 / $4.99 / €4.99 per month • Monthly recurring',btDesc:'One-tap manual update for the whole family, plus an optional iPhone Shortcuts reminder. A reminder only, with no automatic detection.'},
+ pbDesc:'₪19.90 / $4.99 / €4.99 per month • Monthly recurring',btDesc:'One tap updates the whole family.'},
 es:{feedEmpty:'Aún no hay actividad. Tu primer registro aparecerá aquí.',modalTitle:'Registrar actividad',lblSide:'Lado de lactancia',optR:'Derecho',optL:'Izquierdo',optB:'Ambos',lblTime:'Duración / cantidad / detalles',ph:'ej. batata / 15 min / 120 ml',baby:'Tu bebé',bioTitle:'BébéSync',alt:'BébéSync',title:'BébéSync - sincronización perfecta para padres',
  premium:'Premium aún no está activo. Te avisaremos cuando se abra la prueba gratuita.',pdf:'La exportación del informe PDF estará disponible pronto.',
  gB1:"<p><strong>1. Añadir a la pantalla de inicio (PWA):</strong> Toca el botón de compartir del navegador móvil y elige «Añadir a pantalla de inicio».</p><p style='margin-top:8px;'><strong>2. Recordatorios de 3 horas y pruebas de alimentos:</strong> Avisos anticipados de tomas y un registro de las primeras pruebas.</p><p style='margin-top:8px;'><strong>3. Informes PDF e idiomas:</strong> Exporta un informe diario en hebreo, inglés, español, árabe, ruso y francés.</p>",
  bioBody:"<p>BébéSync es un registro compartido del bebé. Padres, abuelos y cuidadores anotan tomas, sueño, pañales e hitos en un solo lugar, y todos ven las novedades en tiempo real.</p>",
- pbDesc:'₪19.90 / $4.99 / €4.99 al mes • Renovación mensual',btDesc:'Aviso manual con un toque para toda la familia, y un recordatorio opcional con Atajos del iPhone. Solo un recordatorio, sin detección automática.'},
+ pbDesc:'₪19.90 / $4.99 / €4.99 al mes • Renovación mensual',btDesc:'Un toque avisa a toda la familia.'},
 ar:{feedEmpty:'لا يوجد نشاط بعد. سيظهر أول تسجيل هنا.',modalTitle:'تسجيل نشاط',lblSide:'جانب الرضاعة',optR:'الأيمن',optL:'الأيسر',optB:'الجانبان',lblTime:'المدة / الكمية / التفاصيل',ph:'مثال: بطاطا حلوة / 15 دقيقة / 120 مل',baby:'طفلك',bioTitle:'BébéSync',alt:'BébéSync',title:'BébéSync - مزامنة مثالية للأهل',
  premium:'خدمة Premium غير مفعّلة بعد. سنبلغك عند فتح الفترة التجريبية.',pdf:'تصدير تقرير PDF سيكون متاحاً قريباً.',
  gB1:"<p><strong>1. الإضافة إلى الشاشة الرئيسية (PWA):</strong> اضغطي على زر المشاركة في متصفح الهاتف واختاري «إضافة إلى الشاشة الرئيسية».</p><p style='margin-top:8px;'><strong>2. تذكيرات كل 3 ساعات وتجربة الأطعمة:</strong> تنبيهات مبكرة للرضاعة وسجل لأول تجارب الطعام.</p><p style='margin-top:8px;'><strong>3. تقارير PDF وتعدد اللغات:</strong> تصدير تقرير يومي بالعبرية والإنجليزية والإسبانية والعربية والروسية والفرنسية.</p>",
  bioBody:"<p>BébéSync هو سجل مشترك للطفل. يسجّل الأهل والأجداد والمربيات الرضعات والنوم والحفاضات ومراحل النمو في مكان واحد، ويرى الجميع التحديثات مباشرة.</p>",
- pbDesc:'19.90 ₪ / 4.99 $ / 4.99 € شهرياً • تجديد شهري',btDesc:'تحديث يدوي بضغطة لكل العائلة، وتذكير اختياري عبر الاختصارات في الآيفون. تذكير فقط بدون كشف تلقائي.'},
+ pbDesc:'19.90 ₪ / 4.99 $ / 4.99 € شهرياً • تجديد شهري',btDesc:'ضغطة واحدة تُحدّث كل العائلة.'},
 ru:{feedEmpty:'Пока нет записей. Здесь появится ваша первая запись.',modalTitle:'Записать событие',lblSide:'Грудь',optR:'Правая',optL:'Левая',optB:'Обе',lblTime:'Длительность / количество / детали',ph:'напр. батат / 15 мин / 120 мл',baby:'Ваш малыш',bioTitle:'BébéSync',alt:'BébéSync',title:'BébéSync - идеальная синхронизация для родителей',
  premium:'Premium пока не активен. Мы сообщим, когда откроется бесплатный пробный период.',pdf:'Экспорт отчёта в PDF скоро появится.',
  gB1:"<p><strong>1. Добавить на экран «Домой» (PWA):</strong> нажмите кнопку «Поделиться» в мобильном браузере и выберите «На экран Домой».</p><p style='margin-top:8px;'><strong>2. Напоминания каждые 3 часа и прикорм:</strong> ранние оповещения о кормлении и журнал первых проб.</p><p style='margin-top:8px;'><strong>3. Отчёты PDF и языки:</strong> экспорт ежедневного отчёта на иврите, английском, испанском, арабском, русском и французском.</p>",
  bioBody:"<p>BébéSync — это общий дневник малыша. Родители, бабушки, дедушки и няни записывают кормления, сон, подгузники и этапы развития в одном месте, и все видят обновления сразу.</p>",
- pbDesc:'19.90 ₪ / $4.99 / €4.99 в месяц • Ежемесячное продление',btDesc:'Ручное обновление для всей семьи одним нажатием и необязательное напоминание через «Команды» на iPhone. Только напоминание, без автоопределения.'},
+ pbDesc:'19.90 ₪ / $4.99 / €4.99 в месяц • Ежемесячное продление',btDesc:'Одно нажатие обновляет всю семью.'},
 fr:{feedEmpty:'Pas encore d’activité. Votre premier enregistrement apparaîtra ici.',modalTitle:'Enregistrer une activité',lblSide:'Côté d’allaitement',optR:'Droit',optL:'Gauche',optB:'Les deux',lblTime:'Durée / quantité / détails',ph:'ex. patate douce / 15 min / 120 ml',baby:'Votre bébé',bioTitle:'BébéSync',alt:'BébéSync',title:'BébéSync - la synchro parfaite pour les parents',
  premium:'Premium n’est pas encore actif. Nous vous préviendrons à l’ouverture de l’essai gratuit.',pdf:'L’export du rapport PDF arrive bientôt.',
  gB1:"<p><strong>1. Ajouter à l’écran d’accueil (PWA) :</strong> touchez le bouton de partage du navigateur mobile et choisissez « Sur l’écran d’accueil ».</p><p style='margin-top:8px;'><strong>2. Rappels toutes les 3 heures et dégustations :</strong> alertes anticipées pour les repas et journal des premières dégustations.</p><p style='margin-top:8px;'><strong>3. Rapports PDF et langues :</strong> export d’un rapport quotidien, en hébreu, anglais, espagnol, arabe, russe et français.</p>",
  bioBody:"<p>BébéSync est un journal de bébé partagé. Parents, grands-parents et nounous y notent repas, sommeil, couches et étapes, et tout le monde voit les mises à jour en direct.</p>",
- pbDesc:'19.90 ₪ / 4.99 $ / 4.99 € par mois • Renouvellement mensuel',btDesc:'Alerte manuelle en un geste pour toute la famille, et rappel facultatif via Raccourcis sur iPhone. Un rappel seulement, sans détection automatique.'}
+ pbDesc:'19.90 ₪ / 4.99 $ / 4.99 € par mois • Renouvellement mensuel',btDesc:'Un geste prévient toute la famille.'}
 };
 function L(){var e=document.getElementById('langSelect');return (e&&e.value)||'he'}
 function g(id){return document.getElementById(id)}
@@ -1178,7 +1178,7 @@ label();
 })();
 </script>
 
-<script>window.BB_VERSION = 29;</script>
+<script>window.BB_VERSION = 30;</script>
 <script src="app-config.js"></script>
 <script src="firebase-config.js"></script>
 <script src="sync.bundle.js"></script>
