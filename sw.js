@@ -1,5 +1,5 @@
 // BébéSync service worker - offline app shell
-const CACHE = 'bebesync-v28';
+const CACHE = 'bebesync-v29';
 const ASSETS = [
   '.',
   'index.html',
@@ -18,6 +18,7 @@ const ASSETS = [
   'meds.js',
   'trial.js',
   'tip.js',
+  'car.js',
   'icons/logo.svg',
   'icons/logo.png',
   'icons/icon-192.png',
