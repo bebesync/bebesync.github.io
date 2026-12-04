@@ -42,12 +42,12 @@
   };
   /* v37: friendly lock screen. Data is kept (rules only block access), payment shows "coming soon". */
   var LOCK2 = {
-    he: ['תקופת הניסיון של 5 הימים הסתיימה, והאפליקציה סגורה כרגע. הנתונים שלכם שמורים ולא נמחקו. התשלום יפתח בקרוב.', 'תשלום'],
-    en: ['Your 5-day free trial has ended and the app is closed for now. Your data is saved and has not been deleted. Payment opens soon.', 'Pay'],
-    es: ['Tu prueba gratuita de 5 días ha terminado y la app está cerrada por ahora. Tus datos están guardados y no se han borrado. El pago abrirá pronto.', 'Pagar'],
-    ar: ['انتهت الفترة التجريبية المجانية (5 أيام) والتطبيق مغلق حالياً. بياناتكم محفوظة ولم تُحذف. سيُفتح الدفع قريباً.', 'الدفع'],
-    ru: ['Пробный период в 5 дней закончился, приложение пока закрыто. Ваши данные сохранены и не удалены. Оплата скоро откроется.', 'Оплатить'],
-    fr: ['Votre essai gratuit de 5 jours est terminé et l’application est fermée pour le moment. Vos données sont conservées et n’ont pas été supprimées. Le paiement ouvrira bientôt.', 'Payer']
+    he: ['תקופת הניסיון של 5 הימים הסתיימה, והאפליקציה סגורה כרגע. הנתונים שלכם שמורים ולא נמחקו. לתשלום לחצו.', 'תשלום'],
+    en: ['Your 5-day free trial has ended and the app is closed for now. Your data is saved and has not been deleted. To pay, click.', 'Pay'],
+    es: ['Tu prueba gratuita de 5 días ha terminado y la app está cerrada por ahora. Tus datos están guardados y no se han borrado. Para pagar, haz clic.', 'Pagar'],
+    ar: ['انتهت الفترة التجريبية المجانية (5 أيام) والتطبيق مغلق حالياً. بياناتكم محفوظة ولم تُحذف. للدفع انقروا.', 'الدفع'],
+    ru: ['Пробный период в 5 дней закончился, приложение пока закрыто. Ваши данные сохранены и не удалены. Для оплаты нажмите.', 'Оплатить'],
+    fr: ['Votre essai gratuit de 5 jours est terminé et l’application est fermée pour le moment. Vos données sont conservées et n’ont pas été supprimées. Pour payer, cliquez.', 'Payer']
   };
   Object.keys(LOCK2).forEach(function (k) { if (STR[k]) { STR[k].lockD = LOCK2[k][0]; STR[k].pay = LOCK2[k][1]; } });
   function lang() { var l = (document.getElementById('langSelect') || {}).value || ls('bbLang') || 'he'; return STR[l] ? l : 'he'; }
