@@ -79,6 +79,13 @@
     return api('GET', '/families/' + encodeURIComponent(f)).then(function (r) { if (!r.ok) throw new Error('fam ' + r.status); return r.json(); })
       .then(function (j) { var c = val((j.fields || {}).createdAt); if (!c) throw new Error('no createdAt'); return c; });
   }
+  /* Non-identifying signup signal: a random id and a timestamp, nothing else. No name, phone or family code. Fire and forget. */
+  function signal() {
+    try {
+      var id = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      api('POST', '/signups?documentId=' + id, { fields: { at: { integerValue: String(now()) } } }).catch(function () {});
+    } catch (e) {}
+  }
   function register(f, name, phone) {
     return famCreated(f).then(function (created) {
       var body = { fields: {
@@ -86,6 +93,7 @@
         consentAt: { integerValue: String(now()) }, privacyV: { stringValue: CFG.privacyV },
         trialStart: { integerValue: String(created) }, status: { stringValue: 'trial' } } };
       return api('POST', '/accounts?documentId=' + encodeURIComponent(f), body).then(function (r) {
+        if (r.ok) { signal(); }
         if (r.ok || r.status === 409) return { created: created };
         throw new Error('save ' + r.status);
       });
