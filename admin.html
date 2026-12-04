@@ -35,6 +35,9 @@ input.search{width:100%;border:1.5px solid #E5CDBF;border-radius:12px;padding:11
 .b-trial{background:#FFE9D2;color:#9A5A1C}.b-paid{background:#DDF3DD;color:#1E6B2E}.b-exempt{background:#E6E1F7;color:#4B3E94}.b-exp{background:#FBDADA;color:#9B2C2C}
 .b-new{background:#C4694A;color:#fff}
 .acts{margin-top:8px;display:flex;gap:8px}
+.fld{display:block;margin:10px 0 4px;font-weight:700;font-size:14px}
+.inp{width:100%;border:1.5px solid #E5CDBF;border-radius:12px;padding:11px;font-size:16px;font-family:inherit;background:#fff}
+#pimg{width:110px;height:110px;object-fit:cover;border-radius:12px;background:#F6E9DF;margin-top:8px;display:none}
 .empty{text-align:center;color:#9a7f72;padding:30px 0}
 #msg{color:#B3261E;font-size:14px;margin-top:8px}
 </style>
@@ -49,9 +52,10 @@ input.search{width:100%;border:1.5px solid #E5CDBF;border-radius:12px;padding:11
  </div>
  <div id="app" style="display:none">
   <div class="stats" id="stats"></div>
-  <div class="tabs"><button class="tab on" id="tJ">הצטרפו</button><button class="tab" id="tP">שילמו</button></div>
-  <input class="search" id="q" placeholder="חיפוש לפי שם, טלפון או קוד">
-  <div id="list"></div>
+  <div class="tabs"><button class="tab on" id="tJ">הצטרפו</button><button class="tab" id="tP">שילמו</button><button class="tab" id="tM">מוצר השבוע</button></div>
+  <div id="promoBox" style="display:none"></div>
+  <div id="famBox"><input class="search" id="q" placeholder="חיפוש לפי שם, טלפון או קוד">
+  <div id="list"></div></div>
   <div style="display:flex;gap:8px;margin:10px 0 30px"><button class="btn sec" id="csv">ייצוא CSV</button><button class="btn sec" id="out">יציאה</button></div>
  </div>
 </main>
@@ -126,7 +130,7 @@ function redraw(handlers){renderAdmin(ROWS,TAB,document.getElementById('q').valu
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
-import {getFirestore,collection,getDocs,query,orderBy,doc,updateDoc} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+import {getFirestore,collection,getDocs,query,orderBy,doc,updateDoc,getDoc,setDoc,deleteDoc} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
 var app=initializeApp(window.BB_FIREBASE_CONFIG,'admin');var auth=getAuth(app);var db=getFirestore(app);
 var $=function(i){return document.getElementById(i)};
 var H={
@@ -156,8 +160,59 @@ $('gbtn').onclick=function(){if(busy)return;busy=true;setTimeout(function(){busy
     if(e&&e.code==='auth/popup-closed-by-user'||e&&e.code==='auth/cancelled-popup-request'){$('msg').textContent='החלון נסגר לפני סיום ההתחברות. נסי שוב.';return}
     $('msg').textContent='ההתחברות נכשלה ('+((e&&e.code)||'error')+')'})};
 $('out').onclick=function(){signOut(auth)};
-$('tJ').onclick=function(){TAB='J';$('tJ').className='tab on';$('tP').className='tab';redraw(H)};
-$('tP').onclick=function(){TAB='P';$('tP').className='tab on';$('tJ').className='tab';redraw(H)};
+function showTab(t){TAB=t;$('tJ').className='tab'+(t==='J'?' on':'');$('tP').className='tab'+(t==='P'?' on':'');$('tM').className='tab'+(t==='M'?' on':'');var m=t==='M';$('promoBox').style.display=m?'block':'none';$('famBox').style.display=m?'none':'block';$('stats').style.display=m?'none':'flex';if(m)promoOpen();else redraw(H)}
+$('tJ').onclick=function(){showTab('J')};
+$('tP').onclick=function(){showTab('P')};
+$('tM').onclick=function(){showTab('M')};
+/* ---- Product of the week: one public document promo/current. Image is shrunk in the browser and stored inside the document (no Storage needed). ---- */
+var PIMG='',PBUILT=false;
+function mkf(label,node){var l=el('label','fld',label);var w=el('div');w.appendChild(l);w.appendChild(node);return w}
+function inp(id,type,ph){var i=el('input','inp');i.id=id;i.type=type||'text';if(ph)i.placeholder=ph;return i}
+function ymd(ms){var d=new Date(ms);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function setImg(v){PIMG=v||'';var im=$('pimg');if(PIMG){im.src=PIMG;im.style.display='block'}else{im.removeAttribute('src');im.style.display='none'}}
+function shrink(file){return new Promise(function(res,rej){var fr=new FileReader();fr.onerror=rej;fr.onload=function(){var im=new Image();im.onerror=rej;im.onload=function(){
+  var M=480,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  var q=0.85,u=c.toDataURL('image/jpeg',q);while(u.length>150000&&q>0.3){q-=0.1;u=c.toDataURL('image/jpeg',q)}
+  if(u.length>190000)rej(new Error('big'));else res(u)};im.src=fr.result};fr.readAsDataURL(file)})}
+function promoBuild(){
+  if(PBUILT)return;PBUILT=true;var b=$('promoBox'),card=el('div','card');
+  card.appendChild(el('div','nm','מוצר השבוע לתינוקות'));
+  card.appendChild(el('div','meta','כרטיס אחד במסך הבית של האפליקציה. מוצג לכולם, מסומן כמוצר מקודם של BébéSync, ונעלם לבד בתאריך הסיום.'));
+  card.appendChild(mkf('שם המוצר',inp('ptitle','text','למשל: מובייל לעריסה')));
+  var f=inp('pfile','file');f.accept='image/*';card.appendChild(mkf('תמונה (העלאה מהמכשיר)',f));
+  card.appendChild(mkf('או כתובת תמונה (https)',inp('purl','url','https://...')));
+  var pi=el('img');pi.id='pimg';pi.alt='';card.appendChild(pi);
+  card.appendChild(mkf('מחיר רגיל',inp('preg','text','₪120')));
+  card.appendChild(mkf('מחיר מוזל',inp('psale','text','₪79')));
+  card.appendChild(mkf('קישור למוצר (https)',inp('plink','url','https://...')));
+  card.appendChild(mkf('תאריך סיום (ברירת מחדל: 7 ימים)',inp('pend','date')));
+  var a=el('div','acts');var sv=el('button','btn','פרסום');sv.id='psave';var dl=el('button','btn sec','הסרה מהאפליקציה');dl.id='pdel';a.appendChild(sv);a.appendChild(dl);card.appendChild(a);
+  var m=el('div','meta');m.id='pmsg';card.appendChild(m);b.appendChild(card);
+  $('pfile').onchange=function(){var fl=this.files&&this.files[0];if(!fl)return;shrink(fl).then(function(u){$('purl').value='';setImg(u);$('pmsg').textContent='התמונה הוקטנה ('+Math.round(u.length/1024)+' KB)'}).catch(function(){$('pmsg').textContent='לא הצלחתי לעבד את התמונה. נסי תמונה אחרת.'})};
+  $('purl').oninput=function(){var v=this.value.trim();if(v.indexOf('https://')===0)setImg(v);else if(!v&&PIMG.indexOf('https://')===0)setImg('')};
+  $('psave').onclick=function(){
+    var t=$('ptitle').value.trim(),rg=$('preg').value.trim(),sl=$('psale').value.trim(),lk=$('plink').value.trim(),ed=$('pend').value,iu=$('purl').value.trim();
+    if(iu.indexOf('https://')===0)PIMG=iu;
+    var msg=$('pmsg');
+    if(!t||t.length>120){msg.textContent='חסר שם מוצר (עד 120 תווים)';return}
+    if(!rg||!sl||rg.length>20||sl.length>20){msg.textContent='יש למלא מחיר רגיל ומחיר מוזל (עד 20 תווים)';return}
+    if(lk.indexOf('https://')!==0||lk.length>600){msg.textContent='הקישור חייב להתחיל ב-https://';return}
+    if(!ed){msg.textContent='חסר תאריך סיום';return}
+    var p=ed.split('-'),endAt=new Date(+p[0],+p[1]-1,+p[2],23,59,59).getTime();
+    if(!(endAt>Date.now())){msg.textContent='תאריך הסיום חייב להיות היום או אחריו';return}
+    var d={title:t,regular:rg,sale:sl,link:lk,endAt:endAt,updatedAt:Date.now()};if(PIMG)d.img=PIMG;
+    msg.textContent='שומר...';
+    setDoc(doc(db,'promo','current'),d).then(function(){msg.textContent='פורסם. יופיע באפליקציה בפתיחה הבאה, ויוסר אוטומטית ב-'+ed}).catch(function(e){msg.textContent='לא נשמר: '+(e.code||'error')})};
+  $('pdel').onclick=function(){if(!confirm('להסיר את המוצר מהאפליקציה?'))return;deleteDoc(doc(db,'promo','current')).then(function(){$('ptitle').value=$('preg').value=$('psale').value=$('plink').value=$('purl').value='';setImg('');$('pmsg').textContent='הוסר'}).catch(function(e){$('pmsg').textContent='לא הוסר: '+(e.code||'error')})};
+}
+function promoOpen(){
+  promoBuild();$('pend').value=ymd(Date.now()+7*DAY);
+  getDoc(doc(db,'promo','current')).then(function(s){if(!s.exists()){$('pmsg').textContent='אין כרגע מוצר פעיל';return}
+    var x=s.data();$('ptitle').value=x.title||'';$('preg').value=x.regular||'';$('psale').value=x.sale||'';$('plink').value=x.link||'';
+    setImg(x.img||'');$('purl').value=(x.img&&x.img.indexOf('https://')===0)?x.img:'';
+    var live=x.endAt>Date.now();if(live)$('pend').value=ymd(x.endAt);
+    $('pmsg').textContent=live?'מוצר פעיל עד '+ymd(x.endAt)+'. אפשר לערוך ולפרסם שוב.':'המוצר האחרון פג תוקף ולכן לא מוצג. אפשר לפרסם חדש.'}).catch(function(e){$('pmsg').textContent='לא ניתן לקרוא ('+(e.code||'error')+')'})}
 $('q').oninput=function(){redraw(H)};
 $('csv').onclick=function(){var b=new Blob([toCSV(ROWS)],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bebesync-families.csv';a.click()};
 onAuthStateChanged(auth,function(u){

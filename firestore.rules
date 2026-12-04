@@ -213,6 +213,28 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // Product of the week: one public document, written only by the admin.
+    // Image is a small JPEG data URL or an https URL. Link must be https.
+    function validPromo(d) {
+      return d.keys().hasOnly(['title', 'img', 'regular', 'sale', 'link', 'endAt', 'updatedAt'])
+        && d.keys().hasAll(['title', 'regular', 'sale', 'link', 'endAt'])
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+        && d.regular is string && d.regular.size() > 0 && d.regular.size() <= 20
+        && d.sale is string && d.sale.size() > 0 && d.sale.size() <= 20
+        && d.link is string && d.link.size() <= 600 && d.link.size() > 8 && d.link[0:8] == 'https://'
+        && d.endAt is number
+        && (!('updatedAt' in d) || d.updatedAt is number)
+        && (!('img' in d) || (d.img is string && d.img.size() <= 200000 && d.img.size() > 24
+            && (d.img[0:8] == 'https://' || d.img[0:23] == 'data:image/jpeg;base64,')));
+    }
+
+    match /promo/{pid} {
+      allow get: if pid == 'current';
+      allow list: if false;
+      allow create, update: if isAdmin() && pid == 'current' && validPromo(request.resource.data);
+      allow delete: if isAdmin() && pid == 'current';
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
