@@ -40,6 +40,16 @@
       ban: function (n) { return 'Votre essai gratuit se termine ' + (n <= 1 ? 'dans moins d’un jour' : 'dans ' + n + ' jours') + '. Ensuite l’application se ferme, et les utilisateurs payants gardent l’accès complet.'; },
       lockT: 'L’essai gratuit est terminé', lockD: 'L’application est fermée pour le moment. Les utilisateurs payants gardent l’accès complet. Contactez-nous pour vous abonner et pour plus de détails.', contact: 'Nous contacter', recheck: 'Déjà payé ? Vérifier à nouveau' }
   };
+  /* v37: friendly lock screen. Data is kept (rules only block access), payment shows "coming soon". */
+  var LOCK2 = {
+    he: ['תקופת הניסיון של 5 הימים הסתיימה, והאפליקציה סגורה כרגע. הנתונים שלכם שמורים ולא נמחקו. התשלום יפתח בקרוב.', 'תשלום'],
+    en: ['Your 5-day free trial has ended and the app is closed for now. Your data is saved and has not been deleted. Payment opens soon.', 'Pay'],
+    es: ['Tu prueba gratuita de 5 días ha terminado y la app está cerrada por ahora. Tus datos están guardados y no se han borrado. El pago abrirá pronto.', 'Pagar'],
+    ar: ['انتهت الفترة التجريبية المجانية (5 أيام) والتطبيق مغلق حالياً. بياناتكم محفوظة ولم تُحذف. سيُفتح الدفع قريباً.', 'الدفع'],
+    ru: ['Пробный период в 5 дней закончился, приложение пока закрыто. Ваши данные сохранены и не удалены. Оплата скоро откроется.', 'Оплатить'],
+    fr: ['Votre essai gratuit de 5 jours est terminé et l’application est fermée pour le moment. Vos données sont conservées et n’ont pas été supprimées. Le paiement ouvrira bientôt.', 'Payer']
+  };
+  Object.keys(LOCK2).forEach(function (k) { if (STR[k]) { STR[k].lockD = LOCK2[k][0]; STR[k].pay = LOCK2[k][1]; } });
   function lang() { var l = (document.getElementById('langSelect') || {}).value || ls('bbLang') || 'he'; return STR[l] ? l : 'he'; }
   function T() { return STR[lang()]; }
   function dir() { var l = lang(); return (l === 'he' || l === 'ar') ? 'rtl' : 'ltr'; }
@@ -162,9 +172,11 @@
     mk('bbLock', OVER + 'background:#FBF3EA;z-index:100001;',
       '<div style="' + CARD + 'box-shadow:none;text-align:center"><div style="font-size:46px">🔒</div><h2 style="margin:6px 0 10px;color:#B8583A">' + esc(t.lockT) + '</h2>' +
       '<p style="font-size:16px;line-height:1.55;margin:0 0 14px">' + esc(t.lockD) + '</p>' +
-      (mail ? '<a href="mailto:' + esc(mail) + '" style="' + BTN + 'background:#C4694A;color:#fff;text-decoration:none;box-sizing:border-box">' + esc(t.contact) + '</a>' : '') +
+      '<button id="bbLockPay" style="' + BTN + 'background:#C4694A;color:#fff">💳 ' + esc(t.pay) + '</button>' +
+      (mail ? '<a href="mailto:' + esc(mail) + '" style="' + BTN + 'background:#fff;color:#B8583A;border:1.5px solid #E5CDBF;text-decoration:none;box-sizing:border-box">' + esc(t.contact) + '</a>' : '') +
       '<button id="bbLockRe" style="' + BTN + 'background:#fff;color:#B8583A;border:1.5px solid #E5CDBF">' + esc(t.recheck) + '</button></div>');
     document.getElementById('bbLockRe').onclick = function () { check(); };
+    document.getElementById('bbLockPay').onclick = function () { if (window.premiumInfo) window.premiumInfo(); };
   }
   function clearUI() { rm('bbLock'); rm('bbTrialBar'); }
 

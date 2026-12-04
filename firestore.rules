@@ -12,11 +12,11 @@ service cloud.firestore {
     }
 
 
-    // ---- Trial / paid lock (v21). DORMANT: lockOn() is false. ----
+    // ---- Trial / paid lock (v37). ON: Batia asked for the app to close after the 5-day trial. ----
     // Two-key switch: this function AND window.BB_LOCK_ENABLED in app-config.js must both
     // be turned on. Do not switch on before a real way to pay exists and Batia says go.
     function lockOn() {
-      return false;
+      return true;
     }
 
     // Families that must never be locked (Batia's family and Gal's family).

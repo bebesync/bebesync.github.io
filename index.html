@@ -1102,7 +1102,23 @@ function applyExtra(){var l=L(),u=U[l]||U.he;
  set('bio-title',u.bioTitle);var im=g('bio-img');if(im)im.alt=u.alt}
 var _cl=window.changeLanguage;
 window.changeLanguage=function(l){_cl(l);applyExtra()};
-window.premiumInfo=function(){alert((U[L()]||U.he).premium)};
+window.premiumInfo=function(){
+    var CS={he:['בקרוב','התשלום והמנוי יפתחו בקרוב. אם תרצו לשמוע כשזה קורה, אפשר לכתוב לנו במייל.','שליחת מייל','סגירה','rtl'],
+        en:['Coming soon','Payment and subscription will open soon. Want to hear when it does? Send us an email.','Send email','Close','ltr'],
+        es:['Próximamente','El pago y la suscripción se abrirán pronto. ¿Quieres enterarte cuando suceda? Escríbenos un correo.','Enviar correo','Cerrar','ltr'],
+        ar:['قريباً','سيتم فتح الدفع والاشتراك قريباً. إذا أردت أن تعرف عند ذلك، راسلنا بالبريد.','إرسال بريد','إغلاق','rtl'],
+        ru:['Скоро','Оплата и подписка скоро откроются. Хотите узнать, когда это произойдёт? Напишите нам на почту.','Написать','Закрыть','ltr'],
+        fr:['Bientôt','Le paiement et l’abonnement ouvriront bientôt. Pour être prévenu, écrivez-nous par e-mail.','Envoyer un e-mail','Fermer','ltr']};
+    var c=CS[L()]||CS.he, mail=window.BB_SUPPORT_EMAIL||'batiashelly@gmail.com';
+    var old=document.getElementById('bbSoonOv');if(old)old.remove();
+    var o=document.createElement('div');o.id='bbSoonOv';o.style.cssText='position:fixed;inset:0;z-index:100005;background:rgba(59,42,34,.55);display:flex;align-items:center;justify-content:center;padding:20px';
+    var b=document.createElement('div');b.dir=c[4];b.style.cssText='background:#FFFAF5;border-radius:22px;padding:22px;max-width:340px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3);font-family:inherit;color:#3B2A22';
+    var h=document.createElement('h3');h.textContent=c[0];h.style.cssText='margin:0 0 10px;font-size:22px;color:#B8583A';
+    var p=document.createElement('p');p.textContent=c[1];p.style.cssText='margin:0 0 16px;font-size:16px;line-height:1.5';
+    var a1=document.createElement('a');a1.textContent='✉️ '+c[2];a1.href='mailto:'+mail+'?subject='+encodeURIComponent('BébéSync Premium');a1.style.cssText='display:block;background:#C4694A;color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:12px;margin-bottom:8px;font-size:16px';
+    var x=document.createElement('button');x.textContent=c[3];x.style.cssText='display:block;width:100%;background:#fff;color:#B8583A;border:1.5px solid #E5CDBF;border-radius:14px;padding:11px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer';
+    x.onclick=function(){o.remove()};o.addEventListener('click',function(e){if(e.target===o)o.remove()});
+    b.appendChild(h);b.appendChild(p);b.appendChild(a1);b.appendChild(x);o.appendChild(b);document.body.appendChild(o)};
 window.toggleBT=function(){};
 applyExtra();
 })();
@@ -1178,21 +1194,21 @@ label();
 })();
 </script>
 
-<script>window.BB_VERSION = 36;</script>
-<script src="app-config.js?v=36"></script>
-<script src="firebase-config.js?v=36"></script>
-<script src="sync.bundle.js?v=36"></script>
-<script src="sync-ui.js?v=36"></script>
-<script src="content.js?v=36"></script>
-<script src="export.js?v=36"></script>
-<script src="push.js?v=36"></script>
-<script src="quick.js?v=36"></script>
-<script src="sleep.js?v=36"></script>
-<script src="vitamins.js?v=36"></script>
-<script src="meds.js?v=36"></script>
-<script src="trial.js?v=36"></script>
-<script src="tip.js?v=36"></script>
-<script src="car.js?v=36"></script>
+<script>window.BB_VERSION = 37;</script>
+<script src="app-config.js?v=37"></script>
+<script src="firebase-config.js?v=37"></script>
+<script src="sync.bundle.js?v=37"></script>
+<script src="sync-ui.js?v=37"></script>
+<script src="content.js?v=37"></script>
+<script src="export.js?v=37"></script>
+<script src="push.js?v=37"></script>
+<script src="quick.js?v=37"></script>
+<script src="sleep.js?v=37"></script>
+<script src="vitamins.js?v=37"></script>
+<script src="meds.js?v=37"></script>
+<script src="trial.js?v=37"></script>
+<script src="tip.js?v=37"></script>
+<script src="car.js?v=37"></script>
 <script>
 (function(){
 var SUP={"he": "תמיכה: ", "en": "Support: ", "es": "Soporte: ", "ar": "الدعم: ", "ru": "Поддержка: ", "fr": "Assistance : "};
