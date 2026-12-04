@@ -21,7 +21,7 @@ function actIcon(type){return {nursing:'🤱',bottle:'🍼',tasting:'🥑',diape
 function msKey(m){return m.id!=null?'d'+m.id:'c_'+hsh(m.t)}
 function decName(s){s=String(s||'');var i=s.indexOf(':');if(i>0){var p=s.slice(0,i);if(ROLES.indexOf(p)>=0)return {role:p,name:s.slice(i+1)}}return {role:null,name:s}}
 function encName(n){return (S.role?S.role+':':'')+n}
-function memberList(){var out=[];for(var u in S.names){var d=decName(S.names[u]);if(d.name)out.push(d)}return out}
+function memberList(){var out=[],seen={};for(var u in S.names){var d=decName(S.names[u]);if(!d.name)continue;var k=fmtMember(d);if(seen[k])continue;seen[k]=1;out.push(d)}return out}
 function fmtMember(m){var t=T();return m.name+(m.role?' ('+(t.roles[m.role]||m.role)+')':'')}
 /* toast */
 var toastT=null;
