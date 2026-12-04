@@ -33,6 +33,7 @@ input.search{width:100%;border:1.5px solid #E5CDBF;border-radius:12px;padding:11
 .code{font-family:ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;background:#F6E9DF;border-radius:6px;padding:1px 6px}
 .badge{border-radius:20px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
 .b-trial{background:#FFE9D2;color:#9A5A1C}.b-paid{background:#DDF3DD;color:#1E6B2E}.b-exempt{background:#E6E1F7;color:#4B3E94}.b-exp{background:#FBDADA;color:#9B2C2C}
+.b-new{background:#C4694A;color:#fff}
 .acts{margin-top:8px;display:flex;gap:8px}
 .empty{text-align:center;color:#9a7f72;padding:30px 0}
 #msg{color:#B3261E;font-size:14px;margin-top:8px}
@@ -75,6 +76,8 @@ function withExempt(rows){
   EXEMPT.forEach(function(f){if(!have[f])rows.push({fid:f,name:'משפחת היערי',phone:'',trialStart:0,status:'exempt',synthetic:true})});
   return rows;
 }
+var NEWSINCE=0;try{NEWSINCE=+localStorage.getItem('bbAdminSeen')||(Date.now()-2*DAY)}catch(e){NEWSINCE=Date.now()-2*DAY}
+function isNew(r){return !r.synthetic&&(r.trialStart||0)>NEWSINCE}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function badge(d){
   var m={exempt:['b-exempt','פטור, לא ננעל'],paid:['b-paid','שילם'],paidLapsed:['b-exp','התשלום הסתיים'],trial:['b-trial','בניסיון'],expired:['b-exp','הניסיון הסתיים']}[d.st];
@@ -97,7 +100,7 @@ function renderAdmin(rows,tab,query,nowMs,handlers){
   if(!list.length){box.appendChild(el('div','empty',tab==='P'?'עוד אין משלמים':'אין תוצאות'));return}
   list.forEach(function(i){
     var r=i.r,d=i.d,row=el('div','row'),top=el('div','top');
-    top.appendChild(el('div','nm',r.name||'(ללא שם)'));top.appendChild(badge(d));row.appendChild(top);
+    top.appendChild(el('div','nm',r.name||'(ללא שם)'));var bw=el('span');if(isNew(r)){bw.appendChild(el('span','badge b-new','חדש'));bw.appendChild(document.createTextNode(' '))}bw.appendChild(badge(d));top.appendChild(bw);row.appendChild(top);
     var m=el('div','meta');
     if(r.phone){var a=el('a','',r.phone);a.href='tel:'+r.phone;m.appendChild(a);m.appendChild(document.createTextNode(' · '));var w=el('a','','וואטסאפ');w.href=waLink(r.phone);w.target='_blank';w.rel='noopener';m.appendChild(w);m.appendChild(el('br'))}
     m.appendChild(document.createTextNode('קוד: '));m.appendChild(el('span','code',r.fid));
@@ -135,7 +138,7 @@ var H={
 };
 function load(){
   return getDocs(query(collection(db,'accounts'),orderBy('trialStart','desc'))).then(function(s){
-    ROWS=s.docs.map(function(d){var x=d.data();x.fid=d.id;return x});redraw(H)})
+    ROWS=s.docs.map(function(d){var x=d.data();x.fid=d.id;return x});redraw(H);if(!window._seenSet){window._seenSet=1;setTimeout(function(){try{localStorage.setItem('bbAdminSeen',String(Date.now()))}catch(e){}},1500)}})
   .catch(function(e){$('app').style.display='none';$('login').style.display='block';$('msg').textContent='אין הרשאה או שאין חיבור ('+(e.code||'error')+')'});
 }
 var INAPP=/(WhatsApp|FBAN|FBAV|FB_IAB|Instagram|Line\/|Telegram|GSA\/|; wv\))/i.test(navigator.userAgent);
