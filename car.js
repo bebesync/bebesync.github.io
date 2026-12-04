@@ -2,22 +2,22 @@
 (function(){
 var L={
 he:{dir:'rtl',ask:'הוצאת את התינוק מהרכב?',yes:'כן, יצאנו מהרכב',no:'עוד לא',btn:'💡 תזכורת כשיוצאים מהרכב',gt:'תזכורת בניתוק מהרכב',note:'תזכורת עזר בלבד, לא מערכת בטיחות.',
-steps:['באייפון: קיצורי דרך ← אוטומציה ← Bluetooth.','בחרי את הרכב, "מנותק" ו"הרץ מיד".','הוסיפי "הצג התראה" עם הטקסט: "התינוק איתך?"'],
+steps:['באייפון: קיצורי דרך ← אוטומציה ← Bluetooth.','בחרי את הרכב, "מנותק" ו"הרץ מיד".','הוסיפי "הצג התראה" עם הטקסט: "אל תשכחי לסמן באפליקציה אם הילד הגיע"'],
 opt:'',copy:'העתקת הקישור',copied:'הועתק',close:'סגירה'},
 en:{dir:'ltr',ask:'Did you take the baby out of the car?',yes:'Yes, we left the car',no:'Not yet',btn:'💡 Reminder when leaving the car',gt:'Reminder when you leave the car',note:'A helper reminder only, not a safety system.',
-steps:['On iPhone: Shortcuts > Automation > Bluetooth.','Pick your car, "Is Disconnected" and "Run Immediately".','Add "Show Notification" with the text: "Is the baby with you?"'],
+steps:['On iPhone: Shortcuts > Automation > Bluetooth.','Pick your car, "Is Disconnected" and "Run Immediately".','Add "Show Notification" with the text: "Don\'t forget to mark in the app whether the child arrived"'],
 opt:'',copy:'Copy link',copied:'Copied',close:'Close'},
 es:{dir:'ltr',ask:'¿Sacaste al bebé del coche?',yes:'Sí, salimos del coche',no:'Todavía no',btn:'💡 Recordatorio al salir del coche',gt:'Recordatorio al salir del coche',note:'Solo un recordatorio de ayuda, no un sistema de seguridad.',
-steps:['En el iPhone: Atajos > Automatización > Bluetooth.','Elige tu coche, "Está desconectado" y "Ejecutar inmediatamente".','Añade "Mostrar notificación" con el texto: "¿El bebé va contigo?"'],
+steps:['En el iPhone: Atajos > Automatización > Bluetooth.','Elige tu coche, "Está desconectado" y "Ejecutar inmediatamente".','Añade "Mostrar notificación" con el texto: "No olvides marcar en la app si el niño llegó"'],
 opt:'',copy:'Copiar enlace',copied:'Copiado',close:'Cerrar'},
 ar:{dir:'rtl',ask:'هل أخرجتِ الطفل من السيارة؟',yes:'نعم، غادرنا السيارة',no:'ليس بعد',btn:'💡 تذكير عند مغادرة السيارة',gt:'تذكير عند مغادرة السيارة',note:'تذكير مساعد فقط، وليس نظام أمان.',
-steps:['على الآيفون: الاختصارات ← الأتمتة ← Bluetooth.','اختاري السيارة و"غير متصل" و"تشغيل فوري".','أضيفي "إظهار إشعار" بالنص: "هل الطفل معك؟"'],
+steps:['على الآيفون: الاختصارات ← الأتمتة ← Bluetooth.','اختاري السيارة و"غير متصل" و"تشغيل فوري".','أضيفي "إظهار إشعار" بالنص: "لا تنسي أن تسجّلي في التطبيق هل وصل الطفل"'],
 opt:'',copy:'نسخ الرابط',copied:'تم النسخ',close:'إغلاق'},
 ru:{dir:'ltr',ask:'Вы достали малыша из машины?',yes:'Да, мы вышли из машины',no:'Ещё нет',btn:'💡 Напоминание при выходе из машины',gt:'Напоминание при выходе из машины',note:'Только вспомогательное напоминание, не система безопасности.',
-steps:['На iPhone: Команды > Автоматизация > Bluetooth.','Выберите машину, «Отключено» и «Запускать сразу».','Добавьте «Показать уведомление» с текстом: «Малыш с вами?»'],
+steps:['На iPhone: Команды > Автоматизация > Bluetooth.','Выберите машину, «Отключено» и «Запускать сразу».','Добавьте «Показать уведомление» с текстом: «Не забудьте отметить в приложении, добрался ли ребёнок»'],
 opt:'',copy:'Скопировать ссылку',copied:'Скопировано',close:'Закрыть'},
 fr:{dir:'ltr',ask:'Avez-vous sorti bébé de la voiture ?',yes:'Oui, nous sommes sortis',no:'Pas encore',btn:'💡 Rappel en quittant la voiture',gt:'Rappel en quittant la voiture',note:'Rappel d’aide seulement, pas un système de sécurité.',
-steps:['Sur iPhone : Raccourcis > Automatisation > Bluetooth.','Choisissez la voiture, « Est déconnecté » et « Exécuter immédiatement ».','Ajoutez « Afficher la notification » avec le texte : « Bébé est avec vous ? »'],
+steps:['Sur iPhone : Raccourcis > Automatisation > Bluetooth.','Choisissez la voiture, « Est déconnecté » et « Exécuter immédiatement ».','Ajoutez « Afficher la notification » avec le texte : « N’oubliez pas de marquer dans l’app si l’enfant est arrivé »'],
 opt:'',copy:'Copier le lien',copied:'Copié',close:'Fermer'}};
 function lg(){var s=document.getElementById('langSelect');var l=(s&&s.value)||'he';return L[l]?l:'he'}
 function t(){return L[lg()]}
