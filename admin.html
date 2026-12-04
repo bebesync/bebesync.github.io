@@ -146,9 +146,15 @@ if(INAPP){$('msg').textContent='נראה שהדף פתוח בתוך אפליקצ
 getRedirectResult(auth).catch(function(e){$('msg').textContent='ההתחברות נכשלה ('+(e.code||'error')+')'});
 var busy=false;
 $('gbtn').onclick=function(){if(busy)return;busy=true;setTimeout(function(){busy=false},4000);if(!INAPP)$('msg').textContent='';
+  /* v35: popup first. On iPhone Safari the redirect flow loses its result (the browser blocks the
+     sign-in page from handing it back), so the page just returned to this card. Popup works from a tap.
+     Redirect is only the fallback when the browser blocks the popup. */
   var pr=new GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
-  signInWithRedirect(auth,pr).catch(function(e){
-    signInWithPopup(auth,new GoogleAuthProvider()).catch(function(e2){$('msg').textContent='ההתחברות נכשלה ('+(e2.code||e.code||'error')+')'})})};
+  signInWithPopup(auth,pr).catch(function(e){
+    if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){
+      signInWithRedirect(auth,new GoogleAuthProvider()).catch(function(e2){$('msg').textContent='ההתחברות נכשלה ('+(e2.code||'error')+')'});return}
+    if(e&&e.code==='auth/popup-closed-by-user'||e&&e.code==='auth/cancelled-popup-request'){$('msg').textContent='החלון נסגר לפני סיום ההתחברות. נסי שוב.';return}
+    $('msg').textContent='ההתחברות נכשלה ('+((e&&e.code)||'error')+')'})};
 $('out').onclick=function(){signOut(auth)};
 $('tJ').onclick=function(){TAB='J';$('tJ').className='tab on';$('tP').className='tab';redraw(H)};
 $('tP').onclick=function(){TAB='P';$('tP').className='tab on';$('tJ').className='tab';redraw(H)};
