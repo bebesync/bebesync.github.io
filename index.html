@@ -1178,21 +1178,21 @@ label();
 })();
 </script>
 
-<script>window.BB_VERSION = 33;</script>
-<script src="app-config.js"></script>
-<script src="firebase-config.js"></script>
-<script src="sync.bundle.js"></script>
-<script src="sync-ui.js"></script>
-<script src="content.js"></script>
-<script src="export.js"></script>
-<script src="push.js"></script>
-<script src="quick.js"></script>
-<script src="sleep.js"></script>
-<script src="vitamins.js"></script>
-<script src="meds.js"></script>
-<script src="trial.js"></script>
-<script src="tip.js"></script>
-<script src="car.js"></script>
+<script>window.BB_VERSION = 34;</script>
+<script src="app-config.js?v=34"></script>
+<script src="firebase-config.js?v=34"></script>
+<script src="sync.bundle.js?v=34"></script>
+<script src="sync-ui.js?v=34"></script>
+<script src="content.js?v=34"></script>
+<script src="export.js?v=34"></script>
+<script src="push.js?v=34"></script>
+<script src="quick.js?v=34"></script>
+<script src="sleep.js?v=34"></script>
+<script src="vitamins.js?v=34"></script>
+<script src="meds.js?v=34"></script>
+<script src="trial.js?v=34"></script>
+<script src="tip.js?v=34"></script>
+<script src="car.js?v=34"></script>
 <script>
 (function(){
 var SUP={"he": "תמיכה: ", "en": "Support: ", "es": "Soporte: ", "ar": "الدعم: ", "ru": "Поддержка: ", "fr": "Assistance : "};
@@ -1242,6 +1242,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
                     console.log('SW registration failed:', err);
                 });
                 window.bbVersionCheck();
+            });
+            /* Coming back to the app (iPhone home-screen apps resume without reloading) checks
+               for a new version, at most once every 5 minutes. */
+            var lastCheck = Date.now();
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden || Date.now() - lastCheck < 300000) return;
+                lastCheck = Date.now();
+                navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }).catch(function () {});
             });
         })();
     }
